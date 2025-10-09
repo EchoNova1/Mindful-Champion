@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mindful Champion — Home v2.5 (Coach + Subscriptions)</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#4e54c8; --brand2:#5b8cff; --ink:#132063; --muted:#6a77a8; --bg:#eef1f9;
+      --card:#ffffff; --shadow:0 10px 28px rgba(45,80,255,0.09), 0 2px 8px rgba(60,70,120,0.06);
+      --radius:14px; --radius-lg:18px; --danger:#d93b4a; --success:#17a673;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#111;line-height:1.6}
+    a{color:inherit}
+    header{
+      background:linear-gradient(135deg,var(--brand2),var(--brand) 85%);
+      color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 2px 16px rgba(78,85,200,.18);
+    }
+    .head-wrap{max-width:1260px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#93b4ff 0%,#4c6fff 60%);box-shadow:0 8px 22px rgba(76,111,255,.45)}
+    .title{font-family:Montserrat,system-ui,sans-serif;letter-spacing:.6px}
+    .title small{display:block;font-size:.85rem;opacity:.9}
+    nav{display:flex;flex-wrap:wrap;gap:12px}
+    nav a{color:#e9f1ff;text-decoration:none;font-weight:700;opacity:.9;padding:6px 0}
+    nav a:hover, nav a:focus{opacity:1;text-decoration:underline}
+    .head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:800;transition:transform .12s ease, box-shadow .12s ease}
+    .btn:hover,.btn:focus{transform:translateY(-1px);box-shadow:0 4px 12px rgba(30,40,90,.18)}
+    .btn:focus-visible{outline:3px solid rgba(255,255,255,.8);outline-offset:2px}
+    .btn.primary{background:#fff;color:var(--ink)}
+    .btn.ghost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .btn.success{background:linear-gradient(135deg,#19b27c,#0f9d68);color:#fff}
+
+    .ticker{background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+    .ticker-inner{max-width:1260px;margin:0 auto;overflow:hidden;padding:6px 0}
+    .marquee{display:flex;gap:24px;white-space:nowrap;animation:scroll 28s linear infinite;min-width:200%}
+    .marquee a{color:#fff;text-decoration:none;opacity:.92}
+    .marquee a:hover,.marquee a:focus{opacity:1;text-decoration:underline}
+    @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    main{max-width:1260px;margin:18px auto;padding:0 12px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start}
+    .panel{background:var(--card);border:2px solid var(--brand2);border-radius:var(--radius-lg);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:320px;overflow:hidden;position:relative;transition:transform .18s ease, box-shadow .18s ease;outline:0}
+    .panel:hover{transform:translateY(-3px); box-shadow:0 14px 40px rgba(45,80,255,.12), 0 3px 10px rgba(60,70,120,.08)}
+    .panel.headered>h2{margin:0;padding:10px 14px;background:linear-gradient(135deg,#eaf0ff,#f7faff);color:var(--ink);font-family:Montserrat,sans-serif;border-bottom:1px solid #e5ecff}
+    .panel .body{padding:12px 14px;flex:1;overflow:auto;background:linear-gradient(100deg,#fafdff 75%,#e5f1fd 100%);min-width:0;overflow-x:hidden}
+
+    .lock{position:absolute;inset:0;background:rgba(255,255,255,.66);backdrop-filter:blur(2px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:var(--radius-lg);text-align:center;padding:16px}
+    .lock button{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;cursor:pointer}
+    .badge{display:inline-block;padding:4px 8px;border-radius:8px;background:#eef3ff;color:#1a2b6f;font-weight:800;font-size:.78rem;margin-left:6px}
+
+    .calendar-wrap{background:linear-gradient(135deg,#fafdff 60%,#d6e5fb 100%)}
+    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:12px;width:100%;max-width:100%;overflow:hidden;grid-auto-rows:minmax(44px,1fr)}
+    .calendar .day{background:#fff;border:1px solid #dbe6ff;border-radius:12px;padding:8px;text-align:center;box-shadow:0 1px 6px rgba(40,60,140,.07);max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}
+    .calendar .head{font-weight:800;background:#eef3ff}
+    .calendar .day.empty{background:transparent;border:0;box-shadow:none}
+    .calendar .day.alert{background:#ff4d4d;color:#fff;border-color:#ff9a9a;animation:flashRed 1s infinite}
+    @keyframes flashRed{0%,100%{opacity:1}50%{opacity:.25}}
+    @media (max-width:700px){ .addevent{grid-template-columns:1fr} .calendar{gap:6px} .calendar .day{padding:6px;font-size:.92rem} }
+    .events{list-style:none;margin:0;padding:12px}
+    .events li{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 10px;margin:6px 0;border:1px dashed #dbe6ff;border-radius:10px;background:#fff;flex-wrap:wrap}
+    .events .actions{display:flex;gap:6px}
+    .events button{border:0;border-radius:8px;padding:6px 8px;cursor:pointer}
+    .events .danger{background:#ffe6e9;color:#a31212}
+    .events .injury{background:#ffe6e6;color:#a31212}
+    .note{margin:6px 12px 12px 12px;color:#b61d2e;font-weight:700}
+    .addevent{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(140px,.9fr) minmax(110px,.8fr) auto;gap:8px;padding:8px 12px}
+    .addevent input{padding:8px;border:1px solid #cbd7ff;border-radius:8px;background:#f7f9ff}
+    .addevent button{padding:8px 10px;border:0;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800}
+
+    .chatlog{height:170px;border:1px solid #dbe6ff;border-radius:10px;background:#fafcff;padding:10px;overflow:auto}
+    .chatlog .msg{margin:6px 0}
+    .chatinput{display:flex;gap:8px;margin-top:8px}
+    .chatinput input{flex:1;border:1px solid #c9d7ff;border-radius:10px;padding:10px;background:#f7f9ff}
+    .chatinput button{border:0;border-radius:10px;padding:10px 12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;cursor:pointer}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .chips button{border:1px solid #d6ddf0;background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;transition:background .12s ease}
+    .chips button:hover,.chips button:focus{background:#eef3ff}
+
+    .injury .body{font-size:.95rem}
+    .injury .body h3{margin:.3rem 0;color:#d03a3a}
+    .injury .controls{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .injury select{padding:8px;border:1px solid #cbd7ff;border-radius:10px;background:#fff}
+
+    .pricing .price{font-size:2rem;font-weight:900;color:var(--ink)}
+    .pricing ul{margin:8px 0 0 18px}
+
+    .info-panel{min-height:220px}
+
+    footer{max-width:1260px;margin:10px auto 28px auto;padding:0 12px;display:flex;justify-content:space-between;align-items:center;color:#4e64c8;flex-wrap:wrap;gap:12px}
+    footer .links{display:flex;flex-wrap:wrap;gap:12px}
+    footer .links a{color:#61dafb;margin:0;text-decoration:none;font-weight:700}
+    footer .links a:hover, footer .links a:focus{text-decoration:underline}
+
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,12,30,.55);z-index:100;padding:12px}
+    .modal.show{display:grid}
+    .sheet{width:min(520px,92vw);border-radius:16px;background:#fff;box-shadow:0 24px 80px rgba(7,15,40,.35);overflow:hidden}
+    .sheet-head{padding:14px 16px;background:linear-gradient(135deg,#eaf0ff,#f7faff);border-bottom:1px solid #e5ecff;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+    .sheet-body{padding:16px}
+    .field{display:grid;gap:8px;margin:10px 0}
+    .field label{font-weight:700;color:#1d2a54}
+    .field input, .field select{padding:12px;border-radius:10px;border:1px solid #d6ddf0;background:#f7f9ff}
+    .sheet-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+    .link{color:#4c6fff;text-decoration:none}
+    .link:hover,.link:focus{text-decoration:underline}
+  </style>
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="head-wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🏓</div>
+        <div class="title">Mindful Champion<small>by One Soul Pickleball</small></div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#chat">Coach Chat</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#injury">Injury</a>
+        <a href="#players">Players</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="head-actions">
+        <button id="openSignIn" class="btn primary" type="button">Sign in</button>
+        <button id="startTrial" class="btn success" type="button">Start 7-day Trial</button>
+        <button id="signOut" class="btn ghost" type="button" style="display:none">Sign out</button>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <div class="marquee">
+          <a href="https://usapickleball.org/news/" target="_blank" rel="noopener noreferrer">USA Pickleball — News</a>
+          <a href="https://www.thedinkpickleball.com/" target="_blank" rel="noopener noreferrer">The Dink — Stories</a>
+          <a href="https://www.picklemag.com/" target="_blank" rel="noopener noreferrer">Pickleball Magazine</a>
+          <a href="https://www.youtube.com/results?search_query=pickleball+highlights" target="_blank" rel="noopener noreferrer">YouTube Highlights</a>
+          <a href="https://usapickleball.org/places-to-play/" target="_blank" rel="noopener noreferrer">Places to Play</a>
+          <a href="https://usapickleball.org/news/" target="_blank" rel="noopener noreferrer">USA Pickleball — News</a>
+          <a href="https://www.thedinkpickleball.com/" target="_blank" rel="noopener noreferrer">The Dink — Stories</a>
+          <a href="https://www.picklemag.com/" target="_blank" rel="noopener noreferrer">Pickleball Magazine</a>
+          <a href="https://www.youtube.com/results?search_query=pickleball+highlights" target="_blank" rel="noopener noreferrer">YouTube Highlights</a>
+          <a href="https://usapickleball.org/places-to-play/" target="_blank" rel="noopener noreferrer">Places to Play</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="calendar" class="panel headered calendar-wrap" data-premium>
+      <h2>Calendar — July 2025 <span class="badge">Pro</span></h2>
+      <div class="body">
+        <div class="calendar" id="calendarGrid">
+          <div class="day head">Sun</div><div class="day head">Mon</div><div class="day head">Tue</div><div class="day head">Wed</div><div class="day head">Thu</div><div class="day head">Fri</div><div class="day head">Sat</div>
+          <div class="day empty"></div><div class="day empty"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div>
+          <div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div>
+          <div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div>
+          <div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div>
+          <div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div>
+        </div>
+        <ul id="eventList" class="events"></ul>
+        <div class="addevent">
+          <input id="evTitle" placeholder="Event title (e.g., Dr. visit)" />
+          <input id="evDate" type="date" />
+          <input id="evTime" type="time" />
+          <button id="addEventBtn" type="button">Add</button>
+        </div>
+        <div class="note">Blinking red = injury flagged — see Injury Insights panel.</div>
+      </div>
+    </section>
+
+    <section id="injury" class="panel headered injury" data-premium>
+      <h2>Injury Insights <span class="badge">Pro</span></h2>
+      <div class="body">
+        <div class="controls">
+          <label for="injuryType">Injury:</label>
+          <select id="injuryType">
+            <option value="knee">Knee</option>
+            <option value="shoulder">Shoulder</option>
+            <option value="wrist">Wrist</option>
+            <option value="back">Back</option>
+            <option value="ankle">Ankle</option>
+          </select>
+        </div>
+        <div id="injuryAdvice">
+          <h3>Knee (demo)</h3>
+          <ul>
+            <li>Gentle mobility and isometric quads; avoid deep lunges.</li>
+            <li>Ice 15 min post-session; consider compression sleeve.</li>
+            <li>Reduce overhead jumps; emphasize controlled footwork.</li>
+          </ul>
+          <p>More info: <a class="link" href="https://www.webmd.com/search/search_results/default.aspx?query=knee%20injury" target="_blank" rel="noopener noreferrer">WebMD — knee injury</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat" class="panel headered" data-premium>
+      <h2>Coach Chat <span class="badge">Pro</span></h2>
+      <div class="body">
+        <div id="chat-root"></div>
+        <div class="chips" aria-label="Quick chat suggestions">
+          <button data-msg="/event 2025-07-15 19:00 Game with TC #injury" type="button">Add TC injury event</button>
+          <button data-msg="/injury knee" type="button">Set injury: knee</button>
+          <button data-msg="Plan a 30-minute drill block for third-shot drops." type="button">Drill plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="players" class="panel headered" data-premium>
+      <h2>Find Players & Courts <span class="badge">Pro</span></h2>
+      <div class="body">
+        <p>Find partners, drop-in games, leagues, and nearby courts. Choose a provider or search your city/ZIP, then preview the map below or open results in a new tab.</p>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:10px">
+          <input id="zip" placeholder="City or ZIP" style="padding:10px;border:1px solid #cbd7ff;border-radius:10px;background:#f7f9ff" />
+          <select id="providerSelect" style="padding:10px;border:1px solid #cbd7ff;border-radius:10px;background:#fff">
+            <option value="pickleheads">Pickleheads</option>
+            <option value="playtimescheduler">PlayTime Scheduler</option>
+            <option value="gpn">Global Pickleball Network</option>
+            <option value="meetup">Meetup</option>
+            <option value="facebook">Facebook Groups</option>
+          </select>
+          <button id="openProvider" class="btn primary" type="button">Open Provider</button>
+          <button id="openCourts" class="btn ghost" type="button">Show on Map</button>
+        </div>
+        <div class="locate-map-container" style="height:260px;width:100%;border-radius:12px;overflow:hidden;border:1px solid #dbe6ff;box-shadow:0 2px 8px rgba(50,90,255,0.10);margin-bottom:10px;background:#fff">
+          <iframe id="mapFrame" title="Courts Map" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=pickleball%20near%20New%20York%2C%20NY&output=embed"></iframe>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+          <a class="link" href="https://www.pickleheads.com/" target="_blank" rel="noopener noreferrer">Pickleheads — courts &amp; games</a>
+          <a class="link" href="https://www.playtimescheduler.com/" target="_blank" rel="noopener noreferrer">PlayTime Scheduler — rec games</a>
+          <a class="link" href="https://globalpickleball.network/" target="_blank" rel="noopener noreferrer">Global Pickleball Network — clubs/leagues</a>
+          <a class="link" href="https://www.meetup.com/find/?keywords=pickleball" target="_blank" rel="noopener noreferrer">Meetup — local groups</a>
+          <a class="link" href="https://www.facebook.com/search/groups/?q=pickleball" target="_blank" rel="noopener noreferrer">Facebook — pickleball groups</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="panel headered pricing">
+      <h2>Pricing</h2>
+      <div class="body">
+        <div class="price">$9.99 <span style="font-size:1rem">/ month</span></div>
+        <ul>
+          <li>Coach Chat guidance &amp; personal check-ins</li>
+          <li>Calendar with injury-aware reminders</li>
+          <li>Injury Insights library &amp; smart precautions</li>
+          <li>Player/Court finder helpers</li>
+          <li>Priority feature drops</li>
+        </ul>
+        <div class="sheet-actions">
+          <button id="subscribeNow" class="btn success" type="button">Start 7-day Trial</button>
+          <a class="link" href="https://stripe.com" target="_blank" rel="noopener noreferrer">Manage billing</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="panel headered info-panel">
+      <h2>About Mindful Champion</h2>
+      <div class="body">
+        <p>Mindful Champion helps pickleball players blend mindful training with modern planning tools. Track sessions, highlight injuries before they flare up, and stay connected with coaches and local partners.</p>
+        <p>Version 2.5 introduces subscription trials, smart chat commands, and enhanced injury education so your team can compete with confidence.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="panel headered info-panel">
+      <h2>Contact</h2>
+      <div class="body">
+        <p>Email: <a class="link" href="mailto:coach@mindfulchampion.app">coach@mindfulchampion.app</a></p>
+        <p>Follow us on <a class="link" href="https://www.instagram.com/explore/tags/pickleball/" target="_blank" rel="noopener noreferrer">Instagram</a> and <a class="link" href="https://www.youtube.com/results?search_query=mindful+pickleball" target="_blank" rel="noopener noreferrer">YouTube</a> for highlights and guided drills.</p>
+        <p>Looking for billing help? Visit the <a class="link" href="#pricing">pricing section</a> for subscription options.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2025 Mindful Champion • Version 2.5</div>
+    <div class="links"><a href="#pricing">Billing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  </footer>
+
+  <div id="signinModal" class="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+      <div class="sheet-head"><strong id="signinTitle">Sign in</strong><button id="closeModal" class="btn ghost" style="padding:6px 10px" type="button">Close</button></div>
+      <div class="sheet-body">
+        <form id="signinForm">
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com" required></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="password" required></div>
+          <div class="sheet-actions">
+            <button type="button" id="demoFill" class="btn ghost">Fill demo</button>
+            <button type="submit" class="btn primary">Continue</button>
+          </div>
+          <div id="signinErr" style="display:none;color:#b61d2e;margin-top:6px">Enter email &amp; password.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="subscribeModal" class="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+      <div class="sheet-head"><strong id="subTitle">Start your 7-day trial</strong><button id="closeSub" class="btn ghost" style="padding:6px 10px" type="button">Close</button></div>
+      <div class="sheet-body">
+        <p>Unlock Coach Chat, Calendar, Injury Insights, and Player Finder. Cancel anytime.</p>
+        <form id="subForm">
+          <div class="field"><label for="plan">Plan</label>
+            <select id="plan"><option value="monthly">Pro — $9.99 / month</option></select>
+          </div>
+          <div class="field"><label for="promo">Promo code</label><input id="promo" placeholder="Optional" /></div>
+          <div class="sheet-actions">
+            <button type="submit" class="btn success">Start trial</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/babel">
+    const {useState} = React;
+    function Chat(){
+      const [messages,setMessages] = useState([
+        {who:'system',text:'Welcome to Mindful Champion — coach chat ready.'}
+      ]);
+      const [val,setVal] = useState('');
+      const send = (e)=>{
+        if(e){ e.preventDefault(); }
+        const t = val.trim(); if(!t) return;
+        setMessages(m=>[...m,{who:'you',text:t}]);
+        if(window.mcHandleChatCommand) window.mcHandleChatCommand(t);
+        setVal('');
+        setTimeout(()=>setMessages(m=>[...m,{who:'coach',text:'Got it — logging that to your plan.'}]),600);
+      };
+      return (
+        <div>
+          <div className="chatlog" aria-live="polite">
+            {messages.map((m,i)=> <div key={i} className="msg"><strong>{m.who==='you'? 'You': m.who==='system'? 'System':'Coach'}:</strong> {m.text}</div>)}
+          </div>
+          <form onSubmit={send} className="chatinput">
+            <input id="chatInput" value={val} onChange={e=>setVal(e.target.value)} placeholder="Type a message…  (try: /injury knee  or  /event 2025-07-22 19:00 Scrimmage)" aria-label="Chat message" />
+            <button id="sendBtn" type="submit">Send</button>
+          </form>
+        </div>
+      );
+    }
+    ReactDOM.render(<Chat/>, document.getElementById('chat-root'));
+  </script>
+
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      const openBtn = $('openSignIn');
+      const outBtn = $('signOut');
+      const trialBtn = $('startTrial');
+      const modal = $('signinModal');
+      const subModal = $('subscribeModal');
+      const form = $('signinForm');
+      const err = $('signinErr');
+      const closeModal = $('closeModal');
+      const demoFill = $('demoFill');
+      const email = $('email');
+      const pw = $('password');
+      const subForm = $('subForm');
+      const closeSub = $('closeSub');
+      const subscribeNow = $('subscribeNow');
+
+      function isAuthed(){ try{ const a=JSON.parse(localStorage.getItem('mc_auth')||'null'); return !!(a&&a.email); }catch(_){ return false; } }
+      function isSub(){ return localStorage.getItem('mc_sub')==='1'; }
+      function setAuthUI(){ if(isAuthed()){ openBtn.style.display='none'; outBtn.style.display='inline-block'; } else { openBtn.style.display='inline-block'; outBtn.style.display='none'; } }
+      function updateLocks(){
+        document.querySelectorAll('[data-premium]').forEach(panel=>{
+          let overlay=panel.querySelector('.lock');
+          if(isSub()){ if(overlay) overlay.remove(); return; }
+          if(!overlay){
+            overlay=document.createElement('div'); overlay.className='lock';
+            overlay.innerHTML='<div><strong>Pro feature</strong><p style="margin:4px 0 0 0">Start a trial to unlock calendar, coach chat, injury insights, and more.</p></div><button type="button">Start trial</button>';
+            panel.appendChild(overlay);
+            overlay.querySelector('button').addEventListener('click',()=> subModal.classList.add('show'));
+          }
+        });
+      }
+
+      function closeModalIfOverlay(evt, modalEl){
+        if(evt.target===modalEl){ modalEl.classList.remove('show'); }
+      }
+
+      openBtn.addEventListener('click', ()=>{ modal.classList.add('show'); setTimeout(()=>email.focus(),10); });
+      closeModal.addEventListener('click', ()=> modal.classList.remove('show'));
+      modal.addEventListener('click', (evt)=> closeModalIfOverlay(evt, modal));
+      outBtn.addEventListener('click', ()=>{ localStorage.removeItem('mc_auth'); localStorage.removeItem('mc_sub'); setAuthUI(); updateLocks(); });
+      demoFill.addEventListener('click', ()=>{ email.value='demo@mindful.app'; pw.value='password123'; pw.setAttribute('type','text'); pw.focus(); setTimeout(()=>pw.setAttribute('type','password'),1200); });
+      trialBtn.addEventListener('click', ()=> subModal.classList.add('show'));
+      closeSub.addEventListener('click', ()=> subModal.classList.remove('show'));
+      subModal.addEventListener('click', (evt)=> closeModalIfOverlay(evt, subModal));
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault(); err.style.display='none';
+        if(!email.value.trim() || !pw.value.trim()){ err.style.display='block'; return; }
+        const payload = {email:email.value.trim(), t:Date.now(), demo:true};
+        try{ localStorage.setItem('mc_auth', JSON.stringify(payload)); }catch(_){ }
+        modal.classList.remove('show'); setAuthUI(); updateLocks();
+      });
+
+      subForm.addEventListener('submit', (e)=>{
+        e.preventDefault(); try{ localStorage.setItem('mc_sub','1'); }catch(_){ }
+        subModal.classList.remove('show'); updateLocks(); alert('Trial started! Premium unlocked.');
+      });
+
+      let events = [];
+      const EVENT_KEY='mc_events_v1';
+      function loadEvents(){
+        try{ const raw=localStorage.getItem(EVENT_KEY); if(raw){ events=JSON.parse(raw); } else { events=[
+              {title:'Game with TC', date:'2025-07-15', time:'19:00', injury:true},
+              {title:'Dr. visit (knee)', date:'2025-07-16', time:'08:00', injury:true},
+              {title:'Skill drills — third-shot drop', date:'2025-07-18', time:'', injury:false}
+            ]; saveEvents(); } }catch(_){ events=[]; }
+      }
+      function saveEvents(){ try{ localStorage.setItem(EVENT_KEY, JSON.stringify(events)); }catch(_){} }
+
+      const listEl=$('eventList');
+      function fmtEvent(ev){
+        if(!ev.date){ return ev.title; }
+        const d=new Date(ev.date+(ev.time?('T'+ev.time):''));
+        if(Number.isNaN(d.getTime())){ return `${ev.date}${ev.time?` ${ev.time}`:''}: ${ev.title}`; }
+        const opts={weekday:'short', month:'short', day:'numeric'};
+        if(ev.time){ opts.hour='2-digit'; opts.minute='2-digit'; }
+        return `${d.toLocaleString(undefined,opts)}: ${ev.title}`;
+      }
+      function renderEvents(){
+        listEl.innerHTML='';
+        events.sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+        events.forEach((ev,i)=>{
+          const li=document.createElement('li');
+          li.innerHTML=`<span><strong>${fmtEvent(ev)}</strong></span><span class="actions">
+            <button class="injury" data-act="togInjury" data-i="${i}">${ev.injury?'⚕ Injury':'Mark injury'}</button>
+            <button class="danger" data-act="del" data-i="${i}">✕</button>
+          </span>`;
+          listEl.appendChild(li);
+        });
+        renderCalendarAlerts();
+      }
+      listEl.addEventListener('click', (e)=>{
+        const btn=e.target.closest('button'); if(!btn) return;
+        const i=Number.parseInt(btn.dataset.i,10); const act=btn.dataset.act; if(Number.isNaN(i)) return;
+        if(act==='del'){ events.splice(i,1); saveEvents(); renderEvents(); }
+        if(act==='togInjury'){ events[i].injury=!events[i].injury; saveEvents(); renderEvents(); }
+      });
+
+      function getDayCell(day){
+        const cells=[...document.querySelectorAll('#calendarGrid .day')].filter(el=>!el.classList.contains('head') && !el.classList.contains('empty'));
+        return cells.find(el=>el.textContent.trim()===String(day));
+      }
+      function renderCalendarAlerts(){
+        const cells=[...document.querySelectorAll('#calendarGrid .day')].filter(el=>!el.classList.contains('head') && !el.classList.contains('empty'));
+        cells.forEach(c=>c.classList.remove('alert'));
+        const daysWithInjury=new Set();
+        events.forEach(ev=>{ if(ev.injury){ const d=new Date(ev.date); if(!Number.isNaN(d.getTime())){ daysWithInjury.add(d.getDate()); } } });
+        daysWithInjury.forEach(day=>{ const cell=getDayCell(day); if(cell) cell.classList.add('alert'); });
+      }
+
+      $('addEventBtn').addEventListener('click',()=>{
+        const title=$('evTitle').value.trim(); const date=$('evDate').value; const time=$('evTime').value;
+        if(!title||!date){ alert('Enter title and date'); return; }
+        const autoInjury=/\b(dr|doctor|pt|injury|sprain|strain|tear)\b/i.test(title);
+        events.push({title,date,time,injury:autoInjury}); saveEvents(); renderEvents();
+        $('evTitle').value=''; $('evDate').value=''; $('evTime').value='';
+      });
+
+      const INJ_KEY='mc_injury_type';
+      const injSel=$('injuryType');
+      const injAdvice=$('injuryAdvice');
+      const adviceMap={
+        knee:{ title:'Knee', items:[
+          'Gentle mobility; avoid deep lunges / twisting pivots.',
+          'Ice 15 min post-session; compression sleeve optional.',
+          'Shorter split-steps; prioritize controlled footwork.'
+        ], link:'https://www.webmd.com/search/search_results/default.aspx?query=knee%20injury'},
+        shoulder:{ title:'Shoulder', items:[
+          'Isometric rotator-cuff holds; avoid heavy overheads.',
+          'Focus dinks / drops; limit high-velocity smashes.',
+          'Ice after play; gradual return to serves.'
+        ], link:'https://www.webmd.com/search/search_results/default.aspx?query=shoulder%20pain'},
+        wrist:{ title:'Wrist', items:[
+          'Neutral-wrist grip; avoid off-center hits.',
+          'Light resistance flexion/extension; tape if needed.',
+          'Reduce paddle vibration; softer balls during rehab.'
+        ], link:'https://www.webmd.com/search/search_results/default.aspx?query=wrist%20sprain'},
+        back:{ title:'Low Back', items:[
+          'Dynamic hip hinge warm-up; avoid sudden rotations.',
+          'Core bracing drills; shorten reach on wide balls.',
+          'Post-play mobility (cat-cow, child’s pose).'
+        ], link:'https://www.webmd.com/search/search_results/default.aspx?query=low%20back%20pain'},
+        ankle:{ title:'Ankle', items:[
+          'Ankle alphabet + calf raises; consider brace early.',
+          'Smaller split-steps; controlled lateral pushes.',
+          'RICE protocol if swelling; progress cutting drills.'
+        ], link:'https://www.webmd.com/search/search_results/default.aspx?query=ankle%20sprain'}
+      };
+      function setAdvice(k){ const a=adviceMap[k]; if(!a) return; injAdvice.innerHTML = '<h3>'+a.title+'</h3><ul>'+a.items.map(x=>'\n<li>'+x+'</li>').join('')+'</ul>'+
+          '<p>More info: <a class="link" href="'+a.link+'" target="_blank" rel="noopener noreferrer">WebMD — '+a.title.toLowerCase()+'</a></p>'; try{ localStorage.setItem(INJ_KEY,k); }catch(_){ }
+      }
+      injSel.addEventListener('change',()=> setAdvice(injSel.value));
+
+      function providerUrl(provider, q){
+        const enc = encodeURIComponent(q);
+        switch(provider){
+          case 'pickleheads':
+            return `https://www.pickleheads.com/search?query=${enc}`;
+          case 'playtimescheduler':
+            return 'https://www.playtimescheduler.com/login.php';
+          case 'gpn':
+            return `https://globalpickleball.network/search?search=${enc}`;
+          case 'meetup':
+            return `https://www.meetup.com/find/?keywords=pickleball&source=EVENTS&location=${enc}`;
+          case 'facebook':
+            return `https://www.facebook.com/search/groups/?q=pickleball%20${enc}`;
+          default:
+            return `https://www.google.com/search?q=pickleball%20players%20${enc}`;
+        }
+      }
+
+      function openExternal(url){
+        const newWindow = window.open(url, '_blank', 'noopener');
+        if(newWindow){ newWindow.opener = null; }
+        else { window.location.href = url; }
+      }
+
+      document.getElementById('openProvider').addEventListener('click', ()=>{
+        const q = (document.getElementById('zip').value || 'New York, NY').trim();
+        const prov = document.getElementById('providerSelect').value;
+        openExternal(providerUrl(prov, q));
+      });
+      document.getElementById('openCourts').addEventListener('click', ()=>{
+        const q=(document.getElementById('zip').value.trim())||'New York, NY';
+        const query = encodeURIComponent('pickleball '+q);
+        const embedUrl='https://www.google.com/maps?q='+query+'&output=embed';
+        const frame=document.getElementById('mapFrame');
+        if(frame) frame.src=embedUrl;
+        openExternal('https://www.google.com/maps/search/'+query);
+      });
+
+      document.querySelectorAll('.chips button[data-msg]').forEach(b=>{
+        b.addEventListener('click',()=>{
+          const input=document.querySelector('#chatInput');
+          input.value=b.getAttribute('data-msg');
+          document.querySelector('#sendBtn').click();
+        });
+      });
+
+      window.mcHandleChatCommand=function(t){
+        if(/^\s*\/injury\s+/i.test(t)){
+          const type=t.trim().split(/\s+/)[1]||''; if(['knee','shoulder','wrist','back','ankle'].includes(type)){ injSel.value=type; setAdvice(type); }
+          return;
+        }
+        if(/^\s*\/event\s+/i.test(t)){
+          const m=t.match(/^\s*\/event\s+(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?\s+(.+)$/i);
+          if(m){
+            const date=m[1]; const time=m[2]||''; const rest=m[3];
+            const injury=/#injury/i.test(rest);
+            const title=rest.replace(/#injury/ig,'').trim();
+            events.push({title,date,time,injury}); saveEvents(); renderEvents();
+          }
+          return;
+        }
+      };
+
+      setAuthUI();
+      updateLocks();
+      subscribeNow.addEventListener('click',()=> subModal.classList.add('show'));
+
+      loadEvents();
+      renderEvents();
+      const savedType=localStorage.getItem(INJ_KEY); if(savedType){ injSel.value=savedType; setAdvice(savedType); }
+    })();
+  </script>
+</body>
+</html>
