@@ -13,7 +13,19 @@ Then visit http://localhost:8000/index.html to browse the site.
 
 ## Share a public link
 
-Because this project is a static site, you can host it for free using any static hosting provider. Two easy options are outlined below:
+Because this project is a static site, you can host it for free using any static hosting provider. Two easy options are outlined below, along with a helper script that can push the repository to GitHub for you.
+
+### Quick push helper
+
+If you already created an empty repository on GitHub (for example `your-user/mindful-champion`), you can publish everything in one command:
+
+```bash
+scripts/publish_to_github.sh your-user/mindful-champion
+```
+
+The script will initialise git (if necessary), create/checkout the `main` branch, commit any changes, configure the `origin` remote, and push to GitHub over HTTPS. You will be prompted for your GitHub credentials if they are not cached. Pass a second argument to choose a different branch, e.g. `scripts/publish_to_github.sh your-user/mindful-champion gh-pages`.
+
+After the push completes, open the repository on GitHub and enable Pages if you want a live URL.
 
 ### GitHub Pages
 
